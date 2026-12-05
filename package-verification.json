@@ -1,0 +1,14 @@
+{
+  "originalAssetBytes": 13679065112,
+  "assets": 2679,
+  "splitFiles": 4,
+  "publishedPagesBytes": 1134861,
+  "maxFileBytes": 20000000,
+  "byteIdenticalOriginalLightmaps": 2170,
+  "updatedRuntimeAsset": {
+    "path": "Build/WebGLFinalQualityBuild.wasm.framework.unityweb",
+    "sha256": "3d132334f13c76f643923e4956a99b58b3c5e5b5f44ab979a96a51ac45d0c0f4",
+    "parts": 1
+  },
+  "pageLayout": "Full-tab responsive canvas with animated port by zaddy intro"
+}

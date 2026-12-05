@@ -1,0 +1,25 @@
+Full-quality Unity WebGL repository
+
+Upload BOTH docs/ and assets/ to a PUBLIC repository's main branch, preserving all paths.
+In GitHub Settings > Pages select Deploy from a branch, main, /docs.
+The page loads original game assets from raw.githubusercontent.com; the large assets/
+directory stays outside the published Pages site. Keep this repository public so
+players can download those assets without signing in.
+
+Use Git or GitHub Desktop. Commit and push batches of assets separately (for example,
+under 1 GB per batch); GitHub limits a single push to 2 GiB. A single giant initial
+commit will not upload reliably. Do not put these files in Git LFS.
+An optional Python 3 helper uploads to a NEW EMPTY public repository in batches:
+  python upload-in-batches.py https://github.com/OWNER/REPO.git --plan
+  python upload-in-batches.py https://github.com/OWNER/REPO.git
+It requires Git and your GitHub sign-in. After an interruption, add --resume.
+Individual files are below 25 MB; larger originals use 20,000,000-byte parts
+reconstructed and checksum-verified by the loader.
+
+For another branch/host, define window.GAME_ASSET_BASE before parts-loader.js.
+Local preview: serve this repository over HTTP and open /docs/.
+Do not open index.html with file://.
+
+GitHub's hosting limits:
+https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
+https://docs.github.com/en/get-started/using-git/troubleshooting-the-2-gb-push-limit

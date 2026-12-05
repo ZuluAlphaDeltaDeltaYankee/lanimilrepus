@@ -1,0 +1,47 @@
+LIGHTING-CORRECTED FULL-QUALITY WEBGL PACKAGE VERIFIED
+
+Upload folder: E:\Superliminal v1.4\GitHubFinalQualityPages
+Upload both docs/ and assets/ to a public repository's main branch.
+Enable GitHub Pages from main /docs. See UPLOAD.txt and upload-in-batches.py.
+No GitHub upload has been performed.
+
+Lighting correction: the original game uses auto exposure, but Unity's compute-
+shader implementation is disabled in WebGL. The browser now runs a fragment-shader
+fallback at the same point in the post-processing pipeline, before bloom and colour
+grading. It reads the original blended scene-volume settings: percentile filtering,
+EV limits, compensation and adaptation speeds. Original lightmaps and textures are
+unchanged. The histogram uses a 64x32 sample grid and the original 128 EV bins;
+wide-range adaptation estimates can vary slightly from the native compute path.
+Three physical-GPU tests matched the CPU reference within 0.1 percent. The corrected
+menu and chess-piece room were visually compared with the supplied reference images.
+Camera position and scene state differ, so this is not a pixel-exact reproduction.
+
+Fresh build: succeeded with zero errors. Corrected runtime checked at all 89
+checkpoint visits across 12 runtime scenes, including scene transitions. No shader
+compilation errors, WebGL drawing errors, JavaScript exceptions, render-texture
+cleanup errors or actionable invalid renderers were found. This does not certify
+every puzzle interaction or every possible shader keyword combination.
+
+Original texture resolutions, 2,170 byte-identical lightmaps, HD video streams,
+lighting, shadows and post-processing are preserved. Full managed exception handling,
+null checks and array bounds checks remain enabled; optional stack-trace bookkeeping
+is omitted to reduce CPU overhead.
+
+Performance: Chrome on RX 5600 XT / Ryzen 3600 at 1920x1080. Lowest measured
+checkpoint-view average: 47.3 FPS. 0 checkpoints had a view below
+40 FPS. See CHECKPOINT-FPS.csv for the actual results; steady 40/60 FPS everywhere
+is not guaranteed. Repeated view measurements vary with system load.
+
+All 2679 packaged assets were checksum-verified. Larger
+original files use 20,000,000-byte parts reconstructed by the loader. Maximum
+physical file: 20,000,000 bytes. The small docs/ Pages site loads
+the large assets separately from the public repository. The actual packaged player
+passed boot, audio and same-tab PORT BY ZADDY link checks. Split-video playback and
+corruption detection were separately tested. Nothing uses Git LFS.
+
+Browser limitations: FMOD replacement approximates native DSP/snapshots/live mixing;
+native GOG online services are unavailable. Network and browser memory affect load
+time. Local verification does not certify GitHub raw-asset delivery at scale.
+The older reduced-quality outputs/GitHub-Pages package remains preserved.
+
+Page update: full-tab responsive canvas; supplied animated port by zaddy intro, real Unity loading progress and fade-out. Browser verified at 1920x1080, 1365x768 and 900x1100 with no page errors or failed requests.
