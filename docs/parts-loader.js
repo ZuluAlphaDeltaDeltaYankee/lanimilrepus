@@ -4,6 +4,7 @@
   const fetchOriginal = window.fetch.bind(window);
   const XHR = window.XMLHttpRequest;
   const configuredBase = document.currentScript.dataset.assetBase;
+  const loaderVersion = new URL(document.currentScript.src).search;
   function assetRoot() {
     if (window.GAME_ASSET_BASE) return new URL(window.GAME_ASSET_BASE, root);
     const local = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
@@ -16,7 +17,8 @@
     return new URL('../assets/', root);
   }
   const base = assetRoot();
-  const ready = fetchOriginal(new URL('parts-manifest.json', root)).then(response => {
+  const manifestURL = new URL('parts-manifest.json', root);manifestURL.search=loaderVersion;
+  const ready = fetchOriginal(manifestURL).then(response => {
     if (!response.ok) throw Error('Asset manifest download failed: ' + response.status);
     return response.json();
   });
@@ -33,6 +35,11 @@
     return 'application/octet-stream';
   }
   const pending = new Map();
+  function singleAssetURL(part) {
+    const url=new URL(part.path,base);
+    if(part.path.endsWith('.wasm.framework.unityweb')&&part.sha256)url.searchParams.set('sha256',part.sha256);
+    return url;
+  }
   async function assemble(key, entry, onProgress) {
     if (pending.has(key)) return pending.get(key);
     const promise = (async () => {
@@ -66,7 +73,7 @@
     const key = keyFor(typeof input === 'string' || input instanceof URL ? input : input.url);
     const manifest = await ready, entry = manifest[key];
     if (!entry) return fetchOriginal(input, options);
-    if (entry.parts.length === 1) return fetchOriginal(new URL(entry.parts[0].path, base), options);
+    if (entry.parts.length === 1) return fetchOriginal(singleAssetURL(entry.parts[0]), options);
     const blob = await assemble(key, entry);
     return new Response(blob, { status: 200, headers: { 'Content-Type': mime(key), 'Content-Length': String(blob.size) } });
   };
@@ -83,7 +90,7 @@
       if (!entry) return send.call(xhr, body);
       const responseType = xhr.responseType, timeout = xhr.timeout;
       let url;
-      if (entry.parts.length === 1) url = new URL(entry.parts[0].path, base).href;
+      if (entry.parts.length === 1) url = singleAssetURL(entry.parts[0]).href;
       else {
         url = URL.createObjectURL(await assemble(key, entry, (loaded, total) => xhr.dispatchEvent(new ProgressEvent('progress', { lengthComputable: true, loaded, total }))));
         xhr.addEventListener('loadend', () => URL.revokeObjectURL(url), { once: true });
