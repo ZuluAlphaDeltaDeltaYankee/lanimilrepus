@@ -3,8 +3,11 @@
   const root = new URL('.', document.currentScript.src);
   const fetchOriginal = window.fetch.bind(window);
   const XHR = window.XMLHttpRequest;
+  const configuredBase = document.currentScript.dataset.assetBase;
   function assetRoot() {
     if (window.GAME_ASSET_BASE) return new URL(window.GAME_ASSET_BASE, root);
+    const local = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+    if (!local && configuredBase) return new URL(configuredBase, root);
     if (location.hostname.endsWith('.github.io')) {
       const owner = location.hostname.split('.')[0];
       const repository = location.pathname.split('/').filter(Boolean)[0] || owner + '.github.io';
