@@ -1,0 +1,5 @@
+Fixed upside-down screen sampling on the transparent doorway glass.
+The WebGL copy uses bottom-origin UV; the exported shader retained a Direct3D Y inversion.
+Only the affected glass shader is corrected, before shader preloading.
+No game asset parts need to be uploaded again.
+Run: python upload-portal-update.py
