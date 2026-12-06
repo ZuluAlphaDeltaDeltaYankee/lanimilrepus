@@ -1,8 +1,8 @@
 {
-  "originalAssetBytes": 13679065555,
+  "originalAssetBytes": 13686545554,
   "assets": 2679,
   "splitFiles": 4,
-  "publishedPagesBytes": 1138853,
+  "publishedPagesBytes": 1147818,
   "maxFileBytes": 20000000,
   "byteIdenticalOriginalLightmaps": 2170,
   "updatedRuntimeAsset": {
@@ -10,5 +10,6 @@
     "sha256": "3d132334f13c76f643923e4956a99b58b3c5e5b5f44ab979a96a51ac45d0c0f4",
     "parts": 1
   },
-  "pageLayout": "Full-tab responsive canvas with animated port by zaddy intro"
+  "pageLayout": "Full-tab responsive canvas with animated port by zaddy intro",
+  "shaderPreloadRelease": "shader-preload-8ee0428b3f22"
 }
