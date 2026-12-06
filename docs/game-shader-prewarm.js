@@ -11,20 +11,25 @@
    var gl=getContext.apply(this,arguments);
    if(!done&&gl&&(type==='webgl2'||type==='experimental-webgl2')&&this.closest('#unityContainer')){
     done=true;
-    var start=performance.now(),shaders=new Map();
+    var start=performance.now(),shaders=new Map();state.preparing=true;
+    gl.getExtension('KHR_parallel_shader_compile');
     console.log('Preparing captured game shader programs: '+catalog.programs.length);
     for(var item of catalog.programs){
      var program=gl.createProgram();
      for(var shaderInfo of item.shaders){
       var key=shaderInfo.type+'\n'+shaderInfo.source,shader=shaders.get(key);
-      if(!shader){shader=gl.createShader(shaderInfo.type);gl.shaderSource(shader,shaderInfo.source);gl.compileShader(shader);if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)){var message=gl.getShaderInfoLog(shader);state.errors.push(message);throw new Error('Game shader preparation failed: '+message);}shaders.set(key,shader);}
+      if(!shader){shader=gl.createShader(shaderInfo.type);gl.shaderSource(shader,shaderInfo.source);gl.compileShader(shader);shaders.set(key,shader);}
       gl.attachShader(program,shader);
      }
      for(var binding of item.bindings)gl.bindAttribLocation(program,binding[0],binding[1]);
      gl.linkProgram(program);
-     if(!gl.getProgramParameter(program,gl.LINK_STATUS)){var message=gl.getProgramInfoLog(program);state.errors.push(message);throw new Error('Game shader linking failed: '+message);}
      state.retained.push(program);state.programs++;
     }
+    // Submit the complete batch before querying status: querying each shader
+    // immediately serializes the driver's compiler jobs.
+    for(var shader of shaders.values())if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)){var message=gl.getShaderInfoLog(shader);state.errors.push(message);throw new Error('Game shader preparation failed: '+message);}
+    for(var program of state.retained)if(!gl.getProgramParameter(program,gl.LINK_STATUS)){var message=gl.getProgramInfoLog(program);state.errors.push(message);throw new Error('Game shader linking failed: '+message);}
+    state.preparing=false;
     // Retain the compiled programs on the player's actual WebGL context.
     state.shaders=Array.from(shaders.values());state.context=gl;
     // Shader objects are immutable after compilation and may safely be attached

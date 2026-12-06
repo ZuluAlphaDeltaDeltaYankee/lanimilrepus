@@ -2,7 +2,7 @@
   "originalAssetBytes": 13686545554,
   "assets": 2679,
   "splitFiles": 4,
-  "publishedPagesBytes": 1147818,
+  "publishedPagesBytes": 1307049,
   "maxFileBytes": 20000000,
   "byteIdenticalOriginalLightmaps": 2170,
   "updatedRuntimeAsset": {
@@ -11,5 +11,6 @@
     "parts": 1
   },
   "pageLayout": "Full-tab responsive canvas with animated port by zaddy intro",
-  "shaderPreloadRelease": "shader-preload-8ee0428b3f22"
+  "shaderPreloadRelease": "shader-preload-8ee0428b3f22",
+  "fastLoadingVersion": "fast-loading-f98872be9320"
 }
